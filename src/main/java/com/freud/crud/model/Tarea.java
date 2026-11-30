@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 
-public class tarea {
+public class Tarea {
 
     private Long id;
     private String titulo;
