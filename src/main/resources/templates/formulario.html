@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${tarea.id == null} ? 'Nueva tarea' : 'Editar tarea'">Tarea</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="contenedor">
+    <h1 th:text="${tarea.id == null} ? 'Nueva tarea' : 'Editar tarea'">Tarea</h1>
+
+    <form th:object="${tarea}" method="post"
+          th:action="${tarea.id == null} ? @{/tareas} : @{/tareas/{id}(id=${tarea.id})}">
+
+        <label for="titulo">Título</label>
+        <input id="titulo" type="text" th:field="*{titulo}" required maxlength="120">
+
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" th:field="*{descripcion}" maxlength="500"></textarea>
+
+        <label class="check">
+            <input type="checkbox" th:field="*{completada}"> Completada
+        </label>
+
+        <button type="submit">Guardar</button>
+        <a th:href="@{/tareas}">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>
